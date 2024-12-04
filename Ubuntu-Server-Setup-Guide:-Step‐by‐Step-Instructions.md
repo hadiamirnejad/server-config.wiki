@@ -198,26 +198,24 @@ In Portainer:
    2. Click "Add stack"
    3. Copy and paste the code below
    ```ruby
-   # docker-compose.yml
    version: '3'
-   
    services:
     postgres:
       image: postgres:latest
       container_name: postgres
       networks:
-        - my-network
+        - my_network
+      ports:
+        - "5432:5432"
       environment:
         - POSTGRES_PASSWORD=your_password
         - POSTGRES_USER=your_user
         - POSTGRES_DB=your_db
       volumes:
         - postgres_data:/var/lib/postgresql/data
-   
    networks:
-    my-network:
+    my_network:
       external: true
-   
    volumes:
     postgres_data:
    ```
