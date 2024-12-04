@@ -94,7 +94,7 @@ Then, download and install the Portainer Server container:
 > If you require HTTP port 9000 open for legacy reasons, add the following to your `docker run` command:
 > `-p 9000:9000`
 
-Portainer Server has now been installed. You can check to see whether the Portainer Server container has started by running `docker ps`
+Portainer Server has now been installed (You can access Portainer at `http://[YOUR IP SERVER]:[PORTAINER PORT (default 9000)]`). You can check to see whether the Portainer Server container has started by running `docker ps`
 
 # Install Caddy
 Stable releases:
