@@ -18,15 +18,24 @@ sudo ufw allow 2222/tcp
 ```
 
 4. Restart SSH service:
+```rubby
+sudo systemctl restart sshd
+```
 ```bash
 sudo systemctl restart sshd
 ```
+Test the new connection before closing current session: `ssh user@ip -p 2222`
 
 ### Install neccessary packages:
 ```bash
 apt install -y curl wget git ufw
 ```
-Test the new connection before closing current session: `ssh user@ip -p 2222`
+
+### Get all ports:
+To scan and list all open ports:
+```bash
+sudo netstat -tulpn
+```
 
 ### Config Firewall:
 ```bash
