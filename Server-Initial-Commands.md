@@ -3,10 +3,30 @@
 apt update && apt upgrade -y
 ```
 
+### Change SSH port:
+1. Edit sshd config:
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+2. Find line with `#Port 22`, uncomment and change port number:
+```bash
+Port 2222  # Use your preferred port
+```
+3. Allow new port in firewall:
+```bash
+sudo ufw allow 2222/tcp
+```
+
+4. Restart SSH service:
+```bash
+sudo systemctl restart sshd
+```
+
 ### Install neccessary packages:
 ```bash
 apt install -y curl wget git ufw
 ```
+Test the new connection before closing current session: `ssh user@ip -p 2222`
 
 ### Config Firewall:
 ```bash
