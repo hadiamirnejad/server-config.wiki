@@ -8,78 +8,55 @@
 Run the following command to uninstall all conflicting packages:
 ```for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done```
 
-1. Set up Docker's `apt` repository.
-
+1. First, update your package list and install required dependencies:
    ```ruby
-   # Add Docker's official GPG key:
-   sudo apt-get update
-   sudo apt-get install ca-certificates curl
-   sudo install -m 0755 -d /etc/apt/keyrings
-   sudo curl -fsSL {{% param "download-url-base" %}}/gpg -o /etc/apt/keyrings/docker.asc
-   sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-   # Add the repository to Apt sources:
-   echo \
-     "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] {{% param "download-url-base" %}} \
-     $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
-     sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-   sudo apt-get update
+   sudo apt update
+   sudo apt install -y ca-certificates curl gnupg lsb-release
+   ```
+2. Add Docker's official GPG key:
+   ```ruby
+   sudo mkdir -m 0755 -p /etc/apt/keyrings
+   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
    ```
 
-   > [!NOTE]
-   >
-   > If you use an Ubuntu derivative distribution, such as Linux Mint,
-   > you may need to use `UBUNTU_CODENAME` instead of `VERSION_CODENAME`.
-
-2. Install the Docker packages.
-
-   {{< tabs >}}
-   {{< tab name="Latest" >}}
-
-   To install the latest version, run:
+3. Set up the Docker repository:
 
    ```ruby
-   $ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
    ```
-  
-   {{< /tab >}}
-   {{< tab name="Specific version" >}}
 
-   To install a specific version of Docker Engine, start by listing the
-   available versions in the repository:
+4. Update package list again and install Docker:
 
    ```ruby
-   # List the available versions:
-   $ apt-cache madison docker-ce | awk '{ print $3 }'
-
-   5:27.3.1-1~ubuntu.24.04~noble
-   5:27.3.0-1~ubuntu.24.04~noble
-   ...
+   sudo apt update
+   sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
    ```
 
-   Select the desired version and install:
+5. Add your user to the docker group to run Docker without sudo:
 
    ```ruby
-   $ VERSION_STRING=5:27.3.1-1~ubuntu.24.04~noble
-   $ sudo apt-get install docker-ce=$VERSION_STRING docker-ce-cli=$VERSION_STRING containerd.io docker-buildx-plugin docker-compose-plugin
+   sudo usermod -aG docker $USER
    ```
 
-   {{< /tab >}}
-   {{< /tabs >}}
-
-3. Verify that the installation is successful by running the `hello-world` image:
+6. Verify the installation:
 
    ```ruby
-   $ sudo docker run hello-world
+   docker --version
+   docker compose version
    ```
 
-   This command downloads a test image and runs it in a container. When the
-   container runs, it prints a confirmation message and exits.
+7. Start and enable Docker service:
 
-You have now successfully installed and started Docker Engine.
+   ```ruby
+   sudo systemctl start docker
+   sudo systemctl enable docker
+   ```
 
-{{< include "root-errors.md" >}}
-
+After these steps, you'll need to log out and log back in for the group changes to take effect.
+To test if everything is working, you can run:
+   ```ruby
+   docker run hello-world
+   ```
 
 # Install Portainer
 First, create the volume that Portainer Server will use to store its database:
