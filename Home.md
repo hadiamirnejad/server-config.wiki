@@ -1,1 +1,1 @@
-Welcome to the server-config wiki!
+In this wiki, we have collected useful resources and information for website (web app) setup and deployment.
