@@ -28,7 +28,7 @@ services:
 ```
 
 6. Click "Deploy the stack"
-> [!INFO]
+> [!NOTE]
 > Important notes:
 > * The default port is 3000. You can change this in the ports section if needed
 > * Make sure to change the database password (POSTGRES_PASSWORD and DB_PASS) to something secure
