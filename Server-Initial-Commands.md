@@ -5,24 +5,24 @@ apt update && apt upgrade -y
 
 Install neccessary packages:
 ```bash
-bashCopyapt install -y curl wget git ufw
+apt install -y curl wget git ufw
 ```
 
 Config Firewall:
 ```bash
-bashCopyufw allow ssh
+ufw allow ssh
 ufw allow http
 ufw allow https
 ufw enable
 ```
 Config Timezone:
 ```bash
-bashCopytimedatectl set-timezone Asia/Tehran
+timedatectl set-timezone Asia/Tehran
 ```
 
 Create a non-root user
 ```bash
-bashCopyadduser username
+adduser username
 usermod -aG sudo username
 usermod -aG docker username
 ```
