@@ -1,3 +1,4 @@
+**Set up your Ubuntu server (or any other Linux server with minor adjustments) step by step following these instructions.**
 # Server config
 # Update Server
 `sudo apt update`.
@@ -131,7 +132,7 @@ sudo apt install caddy
 
    ````ruby
    {
-    email hadiamirnejad@gmail.com  # ایمیل خود را وارد کنید
+    email example@email.com  # Enter your Email
     http_port 80
     https_port 443
    }
@@ -139,10 +140,10 @@ sudo apt install caddy
    utrend.ir {
       root * /var/www/html/utrend-front
       
-      # این خط مهم است - همه مسیرها را به index.html هدایت می‌کند
+      # This line is important - it redirects all paths to index.html
       try_files {path} /index.html
   
-      # تنظیمات قبلی
+      # Previous settings
       encode gzip zstd
       
       header {
@@ -185,12 +186,12 @@ sudo apt install caddy
         X-XSS-Protection "1; mode=block"
         X-Frame-Options "SAMEORIGIN"
         X-Content-Type-Options "nosniff"
-        # اضافه کردن دسترسی WebSocket
+        # Adding WebSocket access
         Access-Control-Allow-Origin "*"
         -Server
     }
 
-    # اضافه کردن پشتیبانی از WebSocket
+    # Adding WebSocket support
     @websocket {
         header Connection *Upgrade*
         header Upgrade websocket
