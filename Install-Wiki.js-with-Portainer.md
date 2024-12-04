@@ -12,19 +12,25 @@ services:
     image: ghcr.io/requarks/wiki:2
     environment:
       DB_TYPE: postgres
-      DB_HOST: your-postgres-host  # Change this to your PostgreSQL host
+      DB_HOST: postgres    # Name of your PostgreSQL service in the network
       DB_PORT: 5432
-      DB_USER: your-db-user       # Change this to your PostgreSQL user
-      DB_PASS: your-db-password   # Change this to your PostgreSQL password
-      DB_NAME: wikijs            # Make sure this database exists in your PostgreSQL
+      DB_USER: your-db-user
+      DB_PASS: your-db-password
+      DB_NAME: wikijs
     ports:
       - "3000:3000"
+    networks:
+      - my_network               # Connect to the network where PostgreSQL is located
     logging:
       driver: "json-file"
       options:
         max-size: "10m"
         max-file: "5"
     restart: unless-stopped
+
+networks:
+  my_network:                    # Define existing network
+    external: true        # Use external network that was previously created
 ```
 
 6. Click "Deploy the stack"
