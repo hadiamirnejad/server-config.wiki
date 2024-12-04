@@ -18,9 +18,6 @@ sudo ufw allow 2222/tcp
 ```
 
 4. Restart SSH service:
-```rubby
-sudo systemctl restart sshd
-```
 ```bash
 sudo systemctl restart sshd
 ```
