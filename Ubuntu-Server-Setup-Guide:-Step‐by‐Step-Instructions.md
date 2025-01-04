@@ -202,7 +202,7 @@ In Portainer:
    services:
     postgres:
       image: postgres:latest
-      container_name: postgres
+      container_name: db-postgres
       networks:
         - my_network
       ports:
@@ -215,7 +215,7 @@ In Portainer:
         - postgres_data:/var/lib/postgresql/data
    networks:
     my_network:
-      external: true
+     driver: bridge
    volumes:
     postgres_data:
    ```
